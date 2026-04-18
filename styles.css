@@ -1,0 +1,313 @@
+/* Core Design System Variables */
+:root {
+    --bg-darker: #0d1117;
+    --bg-dark: #161b22;
+    --bg-card: #21262d;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    
+    --accent-neon: #00ff88;
+    --accent-blue: #58a6ff;
+    --accent-red: #ff7b72;
+    
+    --border-color: #30363d;
+    
+    --font-ui: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-darker);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* TOP NAVIGATION & STANDOUT FEATURE */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo .glitch {
+    font-family: var(--font-code);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--accent-red);
+    letter-spacing: 2px;
+}
+
+.stats-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stat-box .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.stat-box .value {
+    font-family: var(--font-code);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-neon);
+}
+
+.hint-btn {
+    background: transparent;
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-blue);
+    padding: 8px 16px;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.hint-btn:hover {
+    background: rgba(88, 166, 255, 0.1);
+    box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
+}
+
+/* MAIN LAYOUT (Split Screen) */
+.main-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* SIDEBAR: ACTIVE DIRECTIVE & SCHEMA */
+.sidebar {
+    width: 350px;
+    background-color: var(--bg-dark);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.objective-card {
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(0,0,0,0) 100%);
+    border: 1px solid var(--accent-blue);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(88, 166, 255, 0.05);
+}
+
+.objective-card h2 {
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.objective-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.objective-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.schema-viewer h2 {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.table-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.table-card h4 {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-card ul {
+    list-style-type: none;
+}
+
+.table-card li {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 4px 0;
+    margin-left: 25px;
+    border-left: 1px dashed var(--border-color);
+    padding-left: 10px;
+}
+
+.col-name {
+    color: #e3b341;
+}
+
+/* INTERACTION AREA (Terminal & Output) */
+.interaction-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    background-color: var(--bg-darker);
+}
+
+.terminal-container {
+    flex: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+}
+
+.terminal-header {
+    padding: 10px 20px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-radius: 8px 8px 0 0;
+}
+
+.run-btn {
+    background-color: var(--accent-neon);
+    color: #000;
+    border: none;
+    padding: 6px 16px;
+    font-family: var(--font-code);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.run-btn:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+    transform: translateY(-1px);
+}
+
+textarea#sqlInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 20px;
+    color: var(--text-main);
+    font-family: var(--font-code);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+}
+
+/* OUTPUT AREA */
+.output-container {
+    flex: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+}
+
+.output-header {
+    padding: 10px 20px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-radius: 8px 8px 0 0;
+}
+
+.output-area {
+    flex: 1;
+    padding: 0;
+    overflow: auto;
+}
+
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+    font-style: italic;
+}
+
+/* DYNAMIC SQL TABLE STYLES (Injected by JS) */
+.sql-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+.sql-table th {
+    background-color: var(--bg-card);
+    color: var(--accent-blue);
+    text-align: left;
+    padding: 12px 15px;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sql-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+    color: #e6edf3;
+}
+
+.sql-table tr:hover {
+    background-color: rgba(48, 54, 61, 0.3);
+}
+
+.success-text { color: var(--accent-neon) !important; }
+.error-text { color: var(--accent-red) !important; }

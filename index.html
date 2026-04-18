@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CYBER HEIST | Terminal Interface</title>
+    <!-- We use Google Fonts for that premium cyberpunk aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Top Nav: Contains our 🔥 Standout Feature (Efficiency Score) -->
+    <nav class="top-nav">
+        <div class="logo">
+            <span class="glitch">SYS.BREACH_PROTOCOL</span>
+        </div>
+        <div class="stats-panel">
+            <div class="stat-box">
+                <span class="label">EFFICIENCY RATING</span>
+                <span class="value score" id="efficiencyScore">100%</span>
+            </div>
+            <button id="hintBtn" class="hint-btn">REQUEST HINT (-10 PTS)</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        
+        <!-- Left Sidebar: The Case File & Database Schema -->
+        <aside class="sidebar case-file">
+            <section class="objective-card">
+                <h2>ACTIVE DIRECTIVE</h2>
+                <h3 id="levelTitle">Loading...</h3>
+                <p id="levelObjective">Awaiting connection to backend server...</p>
+            </section>
+
+            <section class="schema-viewer">
+                <h2>SYSTEM SCHEMA (Reference)</h2>
+                
+                <div class="table-card">
+                    <h4><span class="icon">📁</span> employees</h4>
+                    <ul>
+                        <li><span class="col-name">employee_id</span> (INT, PK)</li>
+                        <li><span class="col-name">first_name</span> (TEXT)</li>
+                        <li><span class="col-name">last_name</span> (TEXT)</li>
+                        <li><span class="col-name">department</span> (TEXT)</li>
+                    </ul>
+                </div>
+
+                <div class="table-card">
+                    <h4><span class="icon">📁</span> server_logs</h4>
+                    <ul>
+                        <li><span class="col-name">log_id</span> (INT, PK)</li>
+                        <li><span class="col-name">ip_address</span> (TEXT)</li>
+                        <li><span class="col-name">access_time</span> (DATETIME)</li>
+                        <li><span class="col-name">action</span> (TEXT)</li>
+                        <li><span class="col-name">file_accessed</span> (TEXT)</li>
+                    </ul>
+                </div>
+
+                <div class="table-card">
+                    <h4><span class="icon">📁</span> vpn_connections</h4>
+                    <ul>
+                        <li><span class="col-name">connection_id</span> (INT, PK)</li>
+                        <li><span class="col-name">employee_id</span> (INT)</li>
+                        <li><span class="col-name">assigned_ip</span> (TEXT)</li>
+                        <li><span class="col-name">login_time</span> (DATETIME)</li>
+                    </ul>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Right Side: Interaction Area -->
+        <main class="interaction-area">
+            
+            <!-- The Code Editor/Terminal -->
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span>> SELECT * FROM cyber_core;</span>
+                    <button id="runBtn" class="run-btn">EXECUTE QUERY</button>
+                </div>
+                <!-- We use a textarea for input, styled to look like an IDE -->
+                <textarea id="sqlInput" spellcheck="false" placeholder="-- Type your SQL query here. Press Ctrl+Enter to execute."></textarea>
+            </div>
+
+            <!-- The Output Grid -->
+            <div class="output-container">
+                <div class="output-header">QUERY RESULTS</div>
+                <div id="outputArea" class="output-area">
+                    <!-- Javascript will dynamically inject <table> elements here -->
+                    <div class="empty-state">
+                        <p>No queries executed yet.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- The Javascript will go in this file (Phase 4) -->
+    <script src="app.js"></script>
+</body>
+</html>
